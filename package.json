@@ -1,0 +1,64 @@
+{
+  "name": "n8n-nodes-compressor",
+  "version": "0.1.0",
+  "description": "n8n community node for Compressor: compress, convert and resize images, video, audio and documents",
+  "license": "MIT",
+  "homepage": "https://compressor.app/docs/api/integrations/n8n",
+  "keywords": [
+    "n8n-community-node-package",
+    "compressor",
+    "compression",
+    "image",
+    "video",
+    "audio",
+    "pdf",
+    "optimize",
+    "convert"
+  ],
+  "author": {
+    "name": "Compressor",
+    "email": "support@compressor.app",
+    "url": "https://compressor.app"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/compressor-app/n8n-nodes-compressor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/compressor-app/n8n-nodes-compressor/issues"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/CompressorApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Compressor/Compressor.node.js",
+      "dist/nodes/Compressor/CompressorTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "1.4.3",
+    "eslint": "9.39.4",
+    "prettier": "3.8.3",
+    "release-it": "20.2.0",
+    "typescript": "5.9.3"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}

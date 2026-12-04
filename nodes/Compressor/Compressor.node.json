@@ -1,0 +1,11 @@
+{
+	"node": "n8n-nodes-compressor.compressor",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Utility", "Marketing & Content"],
+	"alias": ["compress", "optimize", "image", "video", "audio", "pdf", "convert", "resize", "webp", "avif"],
+	"resources": {
+		"credentialDocumentation": [{ "url": "https://compressor.app/docs/api/authentication" }],
+		"primaryDocumentation": [{ "url": "https://compressor.app/docs/api/integrations/n8n" }]
+	}
+}
