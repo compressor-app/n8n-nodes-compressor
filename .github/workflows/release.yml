@@ -1,0 +1,41 @@
+name: Release
+
+# Conventional commits (feat:, fix:, ...) on main keep a release PR open (release-please).
+# Merging that PR bumps the version, updates CHANGELOG.md, creates the vX.Y.Z tag and the
+# GitHub release, and the Publish workflow puts the package on npm.
+# How to publish, and what has to be set up once: PUBLISHING.md in compressor-app/mono.
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  release:
+    name: Release PR
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      release_created: ${{ steps.rp.outputs.release_created }}
+      tag_name: ${{ steps.rp.outputs.tag_name }}
+    steps:
+      - id: rp
+        uses: googleapis/release-please-action@v4
+
+  dispatch:
+    name: Start the Publish workflow
+    needs: release
+    if: needs.release.outputs.release_created == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      # A tag made by this workflow does not start other workflows, so start it here.
+      - run: gh workflow run publish.yml --ref "$TAG"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.release.outputs.tag_name }}
