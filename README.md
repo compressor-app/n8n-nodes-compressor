@@ -1,5 +1,7 @@
 # n8n-nodes-compressor
 
+[![npm](https://img.shields.io/npm/v/n8n-nodes-compressor.svg)](https://www.npmjs.com/package/n8n-nodes-compressor) [![CI](https://github.com/compressor-app/n8n-nodes-compressor/actions/workflows/ci.yml/badge.svg)](https://github.com/compressor-app/n8n-nodes-compressor/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 An [n8n](https://n8n.io) community node for [Compressor](https://compressor.app): compress, convert and resize images, video, audio and documents inside your workflows.
 
 - **Compressor** takes a file from a previous node, or a URL, and returns the smaller file.
