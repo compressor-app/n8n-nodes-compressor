@@ -4,6 +4,8 @@
 
 An [n8n](https://n8n.io) community node for [Compressor](https://compressor.app): compress, convert and resize images, video, audio and documents inside your workflows.
 
+Overview, examples and recipes: [compressor.app/integrations/n8n](https://compressor.app/integrations/n8n)
+
 - **Compressor** takes a file from a previous node, or a URL, and returns the smaller file.
 - **Compressor Trigger** starts a workflow when a job is finished, for files that take long.
 
